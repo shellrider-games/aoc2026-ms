@@ -1,3 +1,5 @@
+prg = "ENTER YOUR INPUT HERE"
+
 Robot = {}
 Robot.distance = 0
 Robot.currentWaypointIndex = 0
@@ -27,26 +29,23 @@ Robot.rearrangeProgram = function(program)
     for c in program
         countMap[c] = countMap[c] + 1
     end for
-    print countMap
     resultPgr = ""
     for wp in self.longestPattern
         if countMap[wp] == 0 then continue
         for i in range(0,countMap[wp] - 1)
             resultPgr = resultPgr + wp
         end for
-        print resultPgr.len
     end for 
     return resultPgr
 end function
 
-prg = "yrrvrrrrggrrvogvryryvrgryvyoroyrvrygrrooyggvgrgygooyrrgryoryovryryrrrrrggoryoryryrrvvrrogrryrrvrrrrogvgogrgrggyyyoryrrrvroyoyogvrrrrovgogyyrryorovovyrvovroryroyryryvrrvrrryvoyrgyyyrorgyvrogrvrgrvyvyvryrgyvrrygyryvgvvryyvyyvgrgogoryryrvgrogryrogorgrrrrrgoyvryvrororgvrooryrgyyvvooyyvorvrroovoggyyyvrvvyvyrrgrrgrvrvvyyyryygygrrgvrorryvrryyyrrooovgvggroryorgrrogryrvryoggvorgvyyryyygoorvooryorgryrryvrogyorrryvgvrvvyyryyygvyvoorrgvrgyyryryyrvorovryryvrrvryrryrggryvryorvrvoyogggovyvyrrryrggyyryygvvyoyorgyvrvvyrggygrrvygrggryyoyygvoyyorryrrggovoryorvgyggyyvororgoyrgyrgovoryvrorrryoygryggorvrroygyorrvrvyrgyyryygggyyryovrgryryrgorygrrygyvvogyvrgvyrgrvyyogrggrovrovrrryrvrgyrrrgrgrvryorgyyrvyyyorvogrryvvryyovogvogggogyoyryryvrgryygrrovvyrogoggrovovryvvyrygvgoogggyovyvrryogrrovroyrgyggggyryyryygvyroyrrrggryvgvyyggyvrrovyvvgyrgrvgrogvryyvvryyoryggvyroggygrgvygorvgryrrgrgrorrvoovyyoyvrrvyyoryrogroggoyyorryroyor"
+
 
 testRobot = new Robot
 testRobot.travel prg
 
-print testRobot.distance
+print "Part 1 result: " + testRobot.distance
 
 secondRobot = new Robot
 secondRobot.travel(secondRobot.rearrangeProgram(prg))
-print secondRobot.rearrangeProgram(prg)
-print secondRobot.distance
+print "Part 2 result: " + secondRobot.distance
